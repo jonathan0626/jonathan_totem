@@ -63,3 +63,8 @@ node --test tests/nui.test.cjs
 ```
 
 The tests simulate FiveM, ESX and HUD callbacks. On a development server, give a character two totems and trigger a down. Check that one item remains, the HUD changes from protection to cooldown, and a reconnect preserves the remaining lockout. Repeat with an empty inventory to confirm normal ambulance behavior.
+
+<p align="center">
+  <a href="https://github.com/jonathan0626#fivem-scripts"><picture><source media="(max-width: 720px)" srcset="./docs/images/j-tech/all-mobile.svg"><img width="100%" src="./docs/images/j-tech/all.svg" alt="J-Tech Scripts — All 12 FiveM scripts"></picture></a><br>
+  <a href="https://github.com/jonathan0626/jonathan_items"><picture><source media="(max-width: 720px)" srcset="./docs/images/j-tech/items-mobile.svg"><img width="33.33%" src="./docs/images/j-tech/items.svg" alt="Item Packs — Preview and redeem"></picture></a><a href="https://github.com/jonathan0626/jonathan_squad"><picture><source media="(max-width: 720px)" srcset="./docs/images/j-tech/squad-mobile.svg"><img width="33.33%" src="./docs/images/j-tech/squad.svg" alt="Squad HQ — Teams and rankings"></picture></a><a href="https://github.com/jonathan0626/jonathan_afk"><picture><source media="(max-width: 720px)" srcset="./docs/images/j-tech/afk-mobile.svg"><img width="33.33%" src="./docs/images/j-tech/afk.svg" alt="AFK Rewards — Timed payouts"></picture></a>
+</p>
