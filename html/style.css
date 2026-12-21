@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  pointer-events: none;
+  font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+}
+[hidden], .clock, .cooldown .wings { display: none; }
+main {
+  --accent: #72f4d8;
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  transform: translateX(-50%);
+  width: min(17.5em, 94vw);
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  padding: .75em 1.13em .75em .92em;
+  border: 1px solid #82f4db6b;
+  border-radius: .93em;
+  font-size: clamp(15px, 1.56vh, 27px);
+  color: #f6fcff;
+  background: radial-gradient(ellipse 37% 160% at 13% 52%, #144b4b, transparent),
+              linear-gradient(105deg, #0a222afa, #091623f5);
+  box-shadow: 0 .2em .72em #02071245, inset 0 1px #ffffff10;
+  animation: reveal 160ms ease-out;
+}
+.wings { width: 3.9em; height: 2.94em; object-fit: cover; flex: none; }
+.detail { flex: 1; min-width: 0; }
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.08em;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .07em;
+  white-space: nowrap;
+}
+time {
+  font: 700 1.17em/1.1 "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .025em;
+  color: var(--accent);
+}
+.track {
+  margin-top: .47em;
+  height: .27em;
+  border-radius: 1em;
+  background: #c8ffe326;
+  overflow: hidden;
+}
+#fill {
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  border-radius: inherit;
+}
+.cooldown {
+  --accent: #ffcf82;
+  width: min(13.6em, 94vw);
+  background: linear-gradient(100deg,#241f1af0,#0a1524eb 60%);
+  border-color: #ffcd8057;
+  border-radius: .75em;
+  padding: .63em .91em;
+  gap: .63em;
+}
+.cooldown .clock { display: block; width: 1.41em; color: var(--accent); }
+.cooldown .line { font-size: .92em; font-weight: 600; }
+.cooldown .track { height: 2px; margin-top: .35em; }
+@keyframes reveal {
+  from { opacity: 0; transform: translate(-50%, -.3em); }
+}
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+}
+@media (max-width: 300px) {
+  main { font-size: 12px; }
+}
