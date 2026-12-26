@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const source = readFileSync(join(__dirname, '..', 'html', 'app.js'), 'utf8');
 
-function mount() {
+function mount(reduced = false) {
   let now = 0;
   let message;
   const jobs = new Map();
@@ -14,6 +14,7 @@ function mount() {
   const elements = {
     status: { hidden: true }, label: {}, time: {},
     fill: {
+      style: {},
       animate(frames, options) {
         return this.current = { frames, options, cancel() { this.cancelled = true; } };
       }
@@ -21,7 +22,10 @@ function mount() {
   };
   vm.runInNewContext(source, {
     document: { getElementById: id => elements[id] },
-    window: { addEventListener: (event, fn) => { if (event === 'message') message = fn; } },
+    window: {
+      matchMedia: () => ({matches: reduced}),
+      addEventListener: (event, fn) => { if (event === 'message') message = fn; }
+    },
     performance: { now: () => now },
     setTimeout: (fn, ms) => { jobs.set(fn, now + ms); return fn; },
     clearTimeout: fn => jobs.delete(fn),
@@ -39,6 +43,23 @@ function mount() {
     }
   };
 }
+
+test('reduced motion and missing animation support reuse the countdown timer', () => {
+  for (const reduced of [true, false]) {
+    const h = mount(reduced);
+    if (!reduced) delete h.fill.animate;
+    h.send('protect', 10000, 5000);
+    assert.equal(h.fill.current, undefined);
+    assert.equal(h.fill.style.transform, 'scaleX(0.5)');
+    h.advance(3000);
+    assert.equal(h.time.textContent, '00:02');
+    assert.equal(h.fill.style.transform, 'scaleX(0.2)');
+    assert.equal(h.jobs.size, 1);
+    h.advance(2000);
+    assert.equal(h.status.hidden, true);
+    assert.equal(h.jobs.size, 0);
+  }
+});
 
 test('synchronizes once on boot without starting a ticker', () => {
   const h = mount();

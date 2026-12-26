@@ -28,15 +28,19 @@ function display(data) {
   hud.className = cooling ? 'cooldown' : 'protect';
   label.textContent = cooling ? '圖騰冷卻' : '圖騰守護';
   hud.hidden = false;
-  progress = fill.animate([
-    { transform: 'scaleX(' + (ms / duration) + ')' },
-    { transform: 'scaleX(0)' }
-  ], { duration: ms, fill: 'forwards' });
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && typeof fill.animate === 'function') {
+    progress = fill.animate([
+      { transform: 'scaleX(' + (ms / duration) + ')' },
+      { transform: 'scaleX(0)' }
+    ], { duration: ms, fill: 'forwards' });
+  }
 
   // Recalculate from elapsed time so a stalled frame never extends the timer.
   function tick() {
     const left = end - performance.now();
     if (left <= 0) return clear();
+    if (!progress) fill.style.transform = 'scaleX(' + (left / duration) + ')';
     const seconds = Math.ceil(left / 1000);
     const mm = String(Math.floor(seconds / 60)).padStart(2, '0');
     const ss = String(seconds % 60).padStart(2, '0');
